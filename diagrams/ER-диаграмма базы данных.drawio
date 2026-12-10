@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="ER-диаграмма" name="ER-диаграмма">
+    <mxGraphModel dx="1400" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="760" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;locked=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1150" height="760" as="geometry" />
+        </mxCell>
+        <mxCell id="category" value="&lt;b&gt;category&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id: INTEGER&lt;br&gt;name: TEXT NOT NULL" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=12;strokeColor=#1A1A1A;fillColor=#FFFFFF;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="product" value="&lt;b&gt;product&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id: INTEGER&lt;br&gt;name: TEXT NOT NULL&lt;br&gt;sku: TEXT UNIQUE&lt;br&gt;unit: TEXT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; category_id: INTEGER" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=12;strokeColor=#1A1A1A;fillColor=#FFFFFF;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="360" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="price" value="&lt;b&gt;price&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id: INTEGER&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; product_id: INTEGER&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; period_id: INTEGER&lt;br&gt;price: REAL" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=12;strokeColor=#1A1A1A;fillColor=#FFFFFF;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="300" y="250" width="200" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="sales" value="&lt;b&gt;sales&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id: INTEGER&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; product_id: INTEGER&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; period_id: INTEGER&lt;br&gt;quantity: REAL" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=12;strokeColor=#1A1A1A;fillColor=#FFFFFF;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="560" y="250" width="200" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="product_cost" value="&lt;b&gt;product_cost&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id: INTEGER&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; product_id: INTEGER&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; cost_item_id: INTEGER&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; period_id: INTEGER&lt;br&gt;amount: REAL" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=12;strokeColor=#1A1A1A;fillColor=#FFFFFF;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="820" y="250" width="240" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="period" value="&lt;b&gt;period&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id: INTEGER&lt;br&gt;year: INTEGER&lt;br&gt;month: INTEGER" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=12;strokeColor=#1A1A1A;fillColor=#FFFFFF;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="300" y="500" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cost_item" value="&lt;b&gt;cost_item&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id: INTEGER&lt;br&gt;name: TEXT NOT NULL&lt;br&gt;cost_type: TEXT" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=12;strokeColor=#1A1A1A;fillColor=#FFFFFF;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="820" y="500" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="import_log" value="&lt;b&gt;import_log&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id: INTEGER&lt;br&gt;filename: TEXT&lt;br&gt;loaded_at: TEXT&lt;br&gt;rows_total: INTEGER&lt;br&gt;rows_ok: INTEGER&lt;br&gt;rows_error: INTEGER&lt;br&gt;status: TEXT" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=12;strokeColor=#1A1A1A;fillColor=#FFFFFF;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="468" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="UQ в price и sales:&lt;br&gt;(product_id, period_id)&lt;br&gt;UQ в product_cost:&lt;br&gt;(product_id, cost_item_id, period_id)" style="shape=note;whiteSpace=wrap;html=1;size=12;fontSize=10;strokeColor=#1A1A1A;fillColor=#FFFFFF;fontColor=#1A1A1A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;html=1;rounded=0;strokeColor=#1A1A1A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="85" as="sourcePoint" />
+            <mxPoint x="300" y="85" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="" style="startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;html=1;rounded=0;strokeColor=#1A1A1A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="170" as="sourcePoint" />
+            <mxPoint x="400" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;html=1;rounded=0;strokeColor=#1A1A1A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="620" y="170" as="sourcePoint" />
+            <mxPoint x="700" y="250" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="620" y="190" />
+              <mxPoint x="700" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="" style="startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;html=1;rounded=0;strokeColor=#1A1A1A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="120" as="sourcePoint" />
+            <mxPoint x="900" y="250" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="900" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;html=1;rounded=0;strokeColor=#1A1A1A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="500" as="sourcePoint" />
+            <mxPoint x="400" y="365" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;html=1;rounded=0;strokeColor=#1A1A1A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="500" as="sourcePoint" />
+            <mxPoint x="660" y="365" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="560" y="450" />
+              <mxPoint x="660" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;html=1;rounded=0;strokeColor=#1A1A1A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="520" as="sourcePoint" />
+            <mxPoint x="820" y="340" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="790" y="520" />
+              <mxPoint x="790" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;html=1;rounded=0;strokeColor=#1A1A1A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="500" as="sourcePoint" />
+            <mxPoint x="940" y="395" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
